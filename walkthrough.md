@@ -421,7 +421,7 @@ like this one for VMware.
 
 "VBR";"Esxi Host";"vCenter";"TCP";"443";"Host to vCenter";"VMWAREESXI";"VMWAREVCENTER";"443"
 
-These definitions are taken from a csv (with the `extension ports`)  file and added to the table during initialization.
+These definitions are taken from a csv (with the extension `.ports`)  file and added to the table during initialization.
 
 ### Role propagations
 
@@ -444,7 +444,7 @@ Each row defines a rule: whenever a system has `master_role`, an additional entr
 
 This means every system tagged as a **Windows Repository** automatically also gets treated also as a **Repository**, picking up the ports and mappings associated with that role — without needing to duplicate that configuration by hand for every "Windows X" variant.
 
-These rules are taken from a text file (props extension) file and added to the database during initialization.
+These rules are taken from a text file (with the extension `.props`) file and added to the database during initialization.
 
 
 All this processing, and the creation of required tables for the rest of the project, are handled by `init_db.py`. 

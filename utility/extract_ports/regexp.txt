@@ -1,11 +1,13 @@
-Gateway server or backup server/					
-Gateway server or backup server.
+Gateway server or backup server/
+Gateway server, Backup server,
 Gateway server/
 Gateway server,
 Backup server/
 Backup server,
-Gateway server (for on-premises backup repository in case of Veeam Data Cloud Vault) VM Guest OS
-Gateway server (for on-premises backup repository in case of Veeam Data Cloud Vault), VM Guest OS
+Veeam Data Cloud Vault) VM Guest OS
+Veeam Data Cloud Vault), VM guest OS
+Veeam Data Cloud Vault) On-premises backup repository
+Veeam Data Cloud Vault), On-premises backup repository
 VM guest OS (VM with MS SQL, Oracle, or PostgreSQL)
 VM guest OS (VM with MS SQL/Oracle or PostgreSQL)
 Backup proxy /
@@ -31,9 +33,9 @@ TCP, UDP
 UDP, TCP
 TCP, UDP
 vCenter Server (VMware CDP - source and target; universal CDP - target)
-vCenter Server CDP (source),vCenter Server CDP (target), vCenter Server universal CDP (target)
+vCenter Server CDP (source), vCenter Server CDP (target), vCenter Server universal CDP (target)
 ESXi host (VMware CDP - source and target; universal CDP - target)
-ESXi CDP (source),ESXi CDP (target), ESXi universal CDP (target)
+ESXi CDP (source), ESXi CDP (target), ESXi universal CDP (target)
 ESXi host (source)
 ESXi CDP (source)
 ESXi host (target)
@@ -43,23 +45,21 @@ Universal CDP Source
 CDP proxy (source and target)
 CDP proxy (source), CDP proxy (target)
 vCenter Server, ESXi host
-ESXi CDP (source),ESXi CDP (target),vCenter Server CDP (source),vCenter Server CDP (target)
+ESXi CDP (source), ESXi CDP (target), vCenter Server CDP (source), vCenter Server CDP (target)
 <storage-account>.blob.core.windows.net , <storage-account>.blob.storage.azure.net, vdc-vault-integration-prod.veeamdatacloud.com, cloud.veeam.com
-<storage-account>.blob.core.windows.net / <storage-account>.blob.storage.azure.net/ vdc-vault-integration-prod.veeamdatacloud.com / cloud.veeam.com
+<storage-account>.blob.core.windows.net / <storage-account>.blob.storage.azure.net / vdc-vault-integration-prod.veeamdatacloud.com / cloud.veeam.com
 Backup proxy (direct connection)/ Gateway server
 Backup proxy (direct connection), Gateway server
 login.microsoftonline.com , login.windows.net
 login.microsoftonline.com / login.windows.net
-Gateway server or backup server/
-Gateway server, backup server,
 *.amazonaws.com , *.amazonaws.com.cn
 *.amazonaws.com / *.amazonaws.com.cn
 <storage-account>.blob.core.windows.net , <storage-account>.blob.storage.azure.net , <storage-account>.blob.core.chinacloudapi.cn , <storage-account>.blob.core.usgovcloudapi.net
 <storage-account>.blob.core.windows.net / <storage-account>.blob.storage.azure.net / <storage-account>.blob.core.chinacloudapi.cn / <storage-account>.blob.core.usgovcloudapi.net
 ocsp.pki.goog , pki.goog , crl.pki.goog
 ocsp.pki.goog / pki.goog / crl.pki.goog
-Backup repository or
-Backup repository, 
+Backup repository or Gateway server
+Backup repository, Gateway server
 <storage-account>.blob.core.windows.net , <storage-account>.blob.storage.azure.net
 <storage-account>.blob.core.windows.net / <storage-account>.blob.storage.azure.net
 go.microsoft.com, aka.ms, github.com , objects.githubusercontent.com
@@ -74,13 +74,11 @@ Gateway server or Backup server
 Gateway server, Backup server
 Backup proxy or Tape server
 Backup proxy, Tape server
-Veeam Data Cloud Vault) VM Guest OS
-Veeam Data Cloud Vault), VM Guest OS
 Backup repository Gateway server working with backup repository
 Backup repository, Gateway server working with backup repository
 Backup server or Backup repository
 Backup server, Backup repository
 Backup server or backup repository
-Backup server, backup repository
+Backup server, Backup repository
 Hyper-V server/Off-host backup proxy
 Hyper-V host, Hyper-V Off-host backup proxy

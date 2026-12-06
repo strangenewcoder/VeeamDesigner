@@ -3,3 +3,11 @@
 "VMWARE";"Esxi Host";"vCenter";"TCP";"9084";"vSphere Lifecycle Manager Communications";"VMWAREESXI";"VMWAREVCENTER";"9084"
 "VMWARE";"vCenter";"Esxi Host";"TCP";"902";"Core management communications between vCenter Server and ESXi (vpxd)";"VMWAREVCENTER";"VMWAREESXI";"902"
 "VMWARE";"vCenter";"Esxi Host";"TCP";"80, 9000";"vSphere Lifecycle Manager/Update Manager Communications - Redirect requests from HTTP to HTTPS";"VMWAREVCENTER";"VMWAREESXI";"80, 9000"
+
+"VMWARE";"ESXi host";"ESXi host";"TCP";"8000";"vMotion";"VMWAREESXI";"VMWAREESXI";"8000"
+"VMWARE";"ESXi host";"vCenter Server";"UDP";"902";"Heartbeat. Core management communications between vCenter Server and ESXi (vpxd)";"VMWAREESXI";"VMWAREVCENTER";"902"
+"VMWARE";"ESXi host";"vCenter Server";"TCP";"9084";"vSphere Lifecycle Manager Communications";"VMWAREESXI";"VMWAREVCENTER";"9084"
+"VMWARE";"vCenter Server";"ESXi host";"TCP";"902";"Core management communications between vCenter Server and ESXi (vpxd)";"VMWAREVCENTER";"VMWAREESXI";"902"
+"VMWARE";"vCenter Server";"ESXi host";"TCP";"443";"vCenter Server management connections to ESXi, including vSphere Lifecycle Manager (HTTPS)";"VMWAREVCENTER";"VMWAREESXI";"443"
+"VMWARE";"vCenter Server";"ESXi host";"TCP";"80";"vSphere Lifecycle Manager/Update Manager Communications - Redirect requests from HTTP to HTTPS";"VMWAREVCENTER";"VMWAREESXI";"80"
+"VMWARE";"vCenter Server";"ESXi host";"TCP";"9000-9100";"vSphere Lifecycle Manager/Update Manager alternate ports, used when ports 80 and 443 are already in use";"VMWAREVCENTER";"VMWAREESXI";"9000 to 9100"

@@ -107,30 +107,36 @@ def propagate_system_roles(conn):
     """
 
     cur = conn.cursor()
-
-    # Get all propagation rules: master_role -> added_role
+    # Get all propagation rules, cascading the expansion: master_role -> added_role
     cur.execute("SELECT master_role, added_role FROM role_propagations")
-    propagation_rules = cur.fetchall()
+    graph = defaultdict(set)
+    for master, added in cur.fetchall():
+        graph[master].add(added)
 
-    if propagation_rules:
+    def closure(role):
+        seen, stack = set(), [role]
+        while stack:
+            for nxt in graph.get(stack.pop(), ()):
+                if nxt != role and nxt not in seen:
+                    seen.add(nxt)
+                    stack.append(nxt)
+        return seen
 
-        # Snapshot current systems rows (so we don't loop over what we're about to insert)
-        cur.execute("SELECT drawings, name, ip, role, mainrole FROM systems")
-        original_rows = cur.fetchall()
-
-        new_rows = []
-        for drawings, name, ip, role, mainrole in original_rows:
-            for master_role, added_role in propagation_rules:
-                if role == master_role:
-                    new_rows.append((drawings, name, "", added_role, 0))
-
-        if new_rows:
-            cur.executemany(
-                "INSERT INTO systems (drawings, name, ip, role, mainrole) VALUES (?, ?, ?, ?, ?)",
-                new_rows,
-            )
-            conn.commit()
-
+    cur.execute("SELECT drawings, name, ip, role, mainrole FROM systems")
+    rows = cur.fetchall()
+    existing = {(d, n, r) for d, n, _, r, _ in rows}
+    new_rows = []
+    for drawings, name, _ip, role, _main in rows:
+        for added in sorted(closure(role)):
+            if (drawings, name, added) not in existing:
+                existing.add((drawings, name, added))
+                new_rows.append((drawings, name, "", added, 0))
+    if new_rows:
+        cur.executemany(
+            "INSERT INTO systems (drawings, name, ip, role, mainrole) VALUES (?, ?, ?, ?, ?)",
+            new_rows,
+        )
+        conn.commit()
     cur.close()
 
 

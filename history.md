@@ -1,5 +1,9 @@
 # History
 
+## Version 0.5.1
+
+Check ports definition and mappings, and role propagations
+
 ## Version 0.5.0
 
 ###	md file format

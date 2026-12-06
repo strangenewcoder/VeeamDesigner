@@ -244,8 +244,8 @@ def resolve_role(service):
             match = service_lower == pattern_lower
         else:
             segments = pattern_lower.split("%")
-            anchored_start = segments[0] != ""   # no leading % => must match from start
-            anchored_end = segments[-1] != ""    # no trailing % => must match to end
+            anchored_start = segments[0] != ""  # no leading % => must match from start
+            anchored_end = segments[-1] != ""  # no trailing % => must match to end
             # drop empty segments created by leading/trailing/consecutive %
             parts = [s for s in segments if s != ""]
 

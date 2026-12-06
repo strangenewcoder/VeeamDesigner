@@ -1,7 +1,15 @@
+"""
+Apply search-and-replace pairs to a target text file.
+"""
+
 import sys
 
 
 def load_pairs(pairs_path):
+    """
+    Load search-and-replace pairs from a file.
+    """
+
     with open(pairs_path, "r", encoding="utf-8") as f:
         lines = f.read().splitlines()  # handles \r\n and \n, strips line endings
 
@@ -19,15 +27,18 @@ def load_pairs(pairs_path):
             f"got {len(cleaned)}. Check the pairs file for a missing line."
         )
 
-    pairs = []
+    replacement_pairs = []
     for i in range(0, len(cleaned), 2):
-        search, replace = cleaned[i], cleaned[i + 1]
-        pairs.append((search, replace))
-    return pairs
+        search_text, replace_text = cleaned[i], cleaned[i + 1]
+        replacement_pairs.append((search_text, replace_text))
+    return replacement_pairs
 
 
 def read_text_any_encoding(path):
-    """Try a list of common encodings until one works, return (text, encoding_used)."""
+    """
+    Try common encodings until one works, returning text and encoding used.
+    """
+
     encodings_to_try = ["utf-8", "utf-8-sig", "cp1252", "latin-1"]
     last_error = None
     for enc in encodings_to_try:
@@ -43,14 +54,18 @@ def read_text_any_encoding(path):
 
 
 def apply_replacements(target_path, pairs, output_path):
+    """
+    Apply search-and-replace pairs and write the resulting file.
+    """
+
     text, encoding_used = read_text_any_encoding(target_path)
     print(f"Detected target file encoding: {encoding_used}\n")
 
     counts = []
-    for search, replace in pairs:
-        n = text.count(search)
-        text = text.replace(search, replace)
-        counts.append((search, replace, n))
+    for search_text, replace_text in pairs:
+        n = text.count(search_text)
+        text = text.replace(search_text, replace_text)
+        counts.append((search_text, replace_text, n))
 
     # Write output as UTF-8 for consistency/portability, regardless of source encoding
     with open(output_path, "w", encoding="utf-8") as f:
@@ -59,19 +74,26 @@ def apply_replacements(target_path, pairs, output_path):
     return counts
 
 
-if __name__ == "__main__":
-    pairs_path = sys.argv[1]
-    target_path = sys.argv[2]
-    output_path = sys.argv[3]
+def main():
+    """Run the search-and-replace operation."""
+    pairs_file_path = sys.argv[1]
+    target_file_path = sys.argv[2]
+    output_file_path = sys.argv[3]
 
-    pairs = load_pairs(pairs_path)
-    print(f"Loaded {len(pairs)} search/replace pairs.\n")
+    replacement_pairs = load_pairs(pairs_file_path)
+    print(f"Loaded {len(replacement_pairs)} search/replace pairs.\n")
 
-    counts = apply_replacements(target_path, pairs, output_path)
+    replacement_counts = apply_replacements(
+        target_file_path, replacement_pairs, output_file_path
+    )
 
     print("Replacement report:")
-    for search, replace, n in counts:
-        flag = "" if n > 0 else "  <-- NOT FOUND in target file"
-        print(f"  [{n:>3}x] {search!r} -> {replace!r}{flag}")
+    for search_text, replace_text, count in replacement_counts:
+        flag = "" if count > 0 else "  <-- NOT FOUND in target file"
+        print(f"  [{count:>3}x] {search_text!r} -> {replace_text!r}{flag}")
 
-    print(f"\nDone. Output written to {output_path}")
+    print(f"\nDone. Output written to {output_file_path}")
+
+
+if __name__ == "__main__":
+    main()
