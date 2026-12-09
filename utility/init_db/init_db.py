@@ -418,6 +418,50 @@ def populate_custom_ports_definitions(db_conn, custom_ports_definitions_file):
     cur.close()
 
 
+def fix_host_management_roles(db_conn):
+    """
+    Host Management console ports exist only on the Veeam Software Appliance,
+    so retarget them from the generic backup server role.
+    """
+    cursor = db_conn.cursor()
+    cursor.execute("""
+        UPDATE ports_definitions
+        SET to_role = 'VEEAMSOFTWAREAPPLIANCE'
+        WHERE from_role = 'HOSTMANAGEMENTCONSOLE'
+            AND to_role = 'VBRBACKUPSERVER'
+            AND ports = '10443';
+        """)
+    cursor2 = db_conn.cursor()
+    cursor2.execute("""
+        DELETE FROM ports_definitions
+        WHERE from_role = 'VBRWEBUI'
+            AND ports = '10443';
+        """)
+    cursor3 = db_conn.cursor()
+    cursor3.execute("""
+        DELETE FROM ports_definitions
+        WHERE from_role = 'HOSTMANAGEMENTCONSOLE'
+            AND to_role = 'VBRBACKUPSERVER'
+        AND ports = '443';
+        """)
+    cursor4 = db_conn.cursor()
+    cursor4.execute("""
+        UPDATE ports_definitions
+        SET to_role = 'VEEAMSOFTWAREAPPLIANCE'
+        WHERE from_role = 'REMOTEACCESSPC'
+            AND to_role = 'VBRBACKUPSERVER'
+            AND ports = '22';
+        """)
+    eprint.eprint(
+        f"[DB] fix_host_management_roles: updated {cursor.rowcount + cursor2.rowcount + cursor3.rowcount + cursor4.rowcount} rows."
+    )
+    db_conn.commit()
+    cursor.close()
+    cursor2.close()
+    cursor3.close()
+    cursor4.close()
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -440,6 +484,7 @@ def main():
         populate_role_propagations(db_conn, role_propagations_file)
         populate_ports_definitions(db_conn)
         populate_custom_ports_definitions(db_conn, custom_ports_definitions_file)
+        fix_host_management_roles(db_conn)
         db_conn.close()
 
         eprint.eprint("[OK] Database initialized successfully.")

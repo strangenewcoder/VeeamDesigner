@@ -8,164 +8,160 @@ ROLE_MAPPINGS = {
     "Backup server": "VBRBACKUPSERVER",
     "Backup server (Veeam Software Appliance)": "VEEAMSOFTWAREAPPLIANCE",
     "Veeam Infrastructure Appliance": "VEEAMINFRASTRUCTUREAPPLIANCE",
-    "Veeam backup & replication console": "VBRCONSOLE",
-    "Web UI and Host Management console PC": "HOSTMANAGEMENTCONSOLE",
-    "Web UI PC": "HOSTMANAGEMENTCONSOLE",
-    "Host Management console PC": "HOSTMANAGEMENTCONSOLE",
-    "Remote access PC": "REMOTEACCESSPC",
-    "REST client": "RESTCLIENT",
+    "Backup server (primary or standby)": "VBRPORTGRESDB",
+    "Backup Server Cluster member": "VBRPORTGRESDB",
+    "PostgreSQL configuration database": "VBRPORTGRESDB",
+    "Microsoft SQL Server hosting the Veeam Backup & Replication configuration database": "VBRSQLSERVERDB",
+    "Esxi host": "VMWAREESXI",
+    "Esxi server": "VMWAREESXI",
+    "Vcenter server": "VMWAREVCENTER",
+    "VMware Cloud Director": "VMWAREVECLOUDDIRECTORY",
+    "Hyper-V host": "HYPERV",
+    "Microsoft SMB3 server (Hyper-V storage)": "HYPERVSMB3STORAGE",
+    "SCVMM": "SCVMM",
+    "Backup proxy": "VBRBACKUPPROXY",
+    "Backup proxy (direct connection)": "VBRBACKUPPROXYDIRECTCONNECTION",
+    "Backup proxy (Linux)": "VBRBACKUPPROXYLINUX",
+    "Backup proxy (Microsoft Windows)": "VBRBACKUPPROXYWINDOWS",
+    "Hyper-V Off-host backup proxy": "HYPERVOFFHOSTPROXY",
+    "Proxy appliance": "SUREBACKUPPROXYAPPLIANCE",
     "Backup repository": "VBRBACKUPREPOSITORY",
+    "Backup repository (Linux)": "VBRBACKUPREPOSITORYLINUX",
     "Microsoft Windows/Linux-based backup repository": "VBRBACKUPREPOSITORY",
-    "On-premises backup repository": "VBRBACKUPREPOSITORY",
-    "Backup repository (linux)": "VBRBACKUPREPOSITORYLINUX",
     "Backup repository (microsoft windows)": "VBRBACKUPREPOSITORYWINDOWS",
+    "On-premises backup repository": "VBRBACKUPREPOSITORY",
     "Source backup repository": "VBRBACKUPREPOSITORYSRC",
     "Target backup repository": "VBRBACKUPREPOSITORYDST",
     "Backup repository (source)": "VBRBACKUPREPOSITORYWANACCELERATORSRC",
     "Backup repository (target)": "VBRBACKUPREPOSITORYWANACCELERATORDST",
+    "Cache repository": "VBRCACHEREPOSITORY",
+    "Cache repository (Linux)": "VBRCACHEREPOSITORYLINUX",
+    "Primary or secondary backup repository": "VBRCACHEREPOSITORY",
+    "Old cache repository": "VBRCACHEREPOSITORYOLD",
+    "New cache repository": "VBRCACHEREPOSITORYNEW",
+    "NFS backup repository%": "NFSREPOSITORY",
+    "Primary backup repository": "UNSTRUCTUREDPRIMARYREPOSITORY",
+    "Archive repository": "UNSTRUCTUREDARCHIVEREPOSITORY",
+    "SMB (CIFS) backup repository (Microsoft Windows)": "SMBREPOSITORY",
+    "Source extent": "SOBRSRCEXTENT",
+    "Target extent": "SOBRDSTEXTENT",
+    "Application Backup Repository": "APPLICATIONREPORITORY",
+    "NDMP server": "NDMPSERVER",
+    "NFS share": "NFSSHARE",
+    "SMB share": "SMBSHARE",
+    "File server (Windows or Linux)": "SMBSHARE",
+    "Off-host backup proxy": "SMBSHAREVSS",
+    "Deduplicating appliance": "DESUPAPPLIANCE",
+    "Dell Data Domain": "DELLDATADOMAIN",
+    "Dell PowerMax storage system": "DELLSTORAGE",
+    "Dell PowerScale storage system": "DELLSTORAGE",
+    "Dell SC Series storage system": "DELLSTORAGE",
+    "Dell Unity XT": "DELLSTORAGE",
+    "NAS filer (Dell PowerScale (formerly Isilon) or Nutanix Files storage system)": "DELLSTORAGE",
+    "Alletra 6000/Nimble storage system": "HPEALLETRASTORAGE",
+    "Alletra 9000": "HPEALLETRASTORAGE",
+    "HPE Alletra 5000": "HPEALLETRASTORAGE",
+    "HPE Alletra Storage MP B10000": "HPEALLETRASTORAGE",
+    "HPE 3PAR StoreServ storage system": "HPE3PARSTORAGE",
+    "Primera storage system": "HPEPRIMERASTORAGE",
+    "HPE StoreOnce": "HPESTOREONCE",
+    "NAS filer (NetApp Data ONTAP or Lenovo ThinkSystem DM/DG Series storage system)": "NETAPPNASFILERSTORAGE",
+    "NAS filer (NetApp Data ONTAP)": "NETAPPNASFILERSTORAGE",
+    "Nutanix Files storage system": "NUTANIXSTORAGE",
+    "Unity storage system": "UNITYSTORAGE",
+    "Storage system": "GENERICSTORAGE",
+    "IBM Cloud object storage": "IBMCLOUDSTORAGE",
+    "Amazon S3 object storage%": "S3STORAGE",
+    "S3 compatible object storage": "S3STORAGE",
+    "Smart Object Storage API (SOSAPI) compatible S3 object storage": "S3STORAGE",
+    "Veeam Data Cloud Vault (AWS Edition)%": "VEEAMDATACLOUDVAULTAWS",
+    "Microsoft Azure object storage%": "AZURESTORAGE",
+    "Microsoft Azure storage account%": "AZURESTORAGE",
+    "Veeam Data Cloud Vault%azure%": "VEEAMDATACLOUDVAULTAZURE",
+    "Gateway server": "VBRGATEWAY",
+    "Gateway server working with backup repository": "VBRGATEWAY",
+    "Gateway server (Microsoft Windows)": "VBRGATEWAYWINDOWS",
+    "Gateway server (Linux)": "VBRGATEWAYLINUX",
+    "Gateway server for Veeam Data Cloud Vault": "VBRGATEWAYVEEAMDATACLOUD",
+    "Gateway server (for on-premises backup repository in case of Veeam Data Cloud Vault)": "VBRGATEWAYVEEAMDATACLOUD",
+    "Log shipping server%": "VEEAMLOGSHIPPING",
     "Mount server": "VBRMOUNTSERVER",
     "Mount server running vPower NFS Service": "VBRPOWERNFS",
-    "Gateway server" : "VBRGATEWAY",
-    "Gateway server working with backup repository": "VBRGATEWAY",
-    "Gateway server (Linux)": "VBRGATEWAYLINUX",
-    "Gateway server (Microsoft Windows)": "VBRGATEWAYWINDOWS",
-    "Gateway server (for on-premises backup repository in case of Veeam Data Cloud Vault) On-premises backup repository": "VBRGATEWAYVEEAMDATACLOUD",
-    "Gateway server (for on-premises backup repository in case of Veeam Data Cloud Vault)": "VBRGATEWAYVEEAMDATACLOUD",
-    "Gateway server for Veeam Data Cloud Vault": "VBRGATEWAYVEEAMDATACLOUD",
-    "NFS backup repository%": "NFSREPOSITORY",
-    "Backup proxy%": "VBRBACKUPPROXY",
-    "Guest interaction proxy": "VBRGIP",
-    "Log shipping server%": "VBRLOGSHIPPING",
-    "Tape Server": "TAPESERVER",
-    "Tape server (Linux)": "TAPESERVERLINUX",
-    "Tape server (Windows)": "TAPESERVERWINDOWS",
     "WAN accelerator (source and target)": "VBRWANACCELERATOR",
     "WAN accelerator (source)": "VBRWANACCELERATORSRC",
     "WAN accelerator (target)": "VBRWANACCELERATORDST",
     "CDP proxy (source)": "VBRCDPPROXYSRC",
     "CDP proxy (target)": "VBRCDPPROXYDST",
-    "Cache repository": "VBRCACHEREPOSITORY",
-    "Old cache repository": "VBRCACHEREPOSITORYOLD",
-    "New cache repository": "VBRCACHEREPOSITORYNEW",
-    "Veeam ONE%": "VBRVEEAMONE",
-    "Esxi server": "VMWAREESXI",
-    "Esxi host": "VMWAREESXI",
+    "Universal CDP Source": "UNIVERSALDCPSRC",
     "ESXi CDP (source)": "VMWAREESXICDPSRC",
     "ESXi CDP (target)": "VMWAREESXICDPDST",
-    "Vcenter server": "VMWAREVCENTER",
+    "ESXi universal CDP (target)": "VMWAREESXICDPDST",
     "vCenter Server CDP (source)": "VMWAREVCENTERCDPSRC",
     "vCenter Server CDP (target)": "VMWAREVCENTERCDPDST",
     "vCenter Server universal CDP (target)": "VMWAREVCENTERCDPDST",
-    "Hyper-V host": "HYPERV",
-    "Hyper-V Off-host backup proxy": "HYPERVOFFHOSTPROXY",
-    "SCVMM": "SCVMM",
-    "VM guest OS": "VMGUESTOS",
-    "VM guest OS (Linux)": "VMGUESTOSLINUX",
-    "VM guest OS (Linux/Unix)": "VMGUESTOSNIX",
-    "VM guest OS (Microsoft Windows)": "VMGUESTOSWINDOWS",
+    "Tape Server": "TAPESERVER",
+    "Tape server (Windows)": "TAPESERVERWINDOWS",
+    "Tape server (Linux)": "TAPESERVERLINUX",
+    "Guest interaction proxy": "VBRGIP",
+    "VM guest OS": "VM",
+    "VM guest OS (Microsoft Windows)": "VMWINDOWS",
+    "VM guest OS (Windows)": "VMWINDOWS",
+    "VM guest OS (Linux)": "VMLINUX",
+    "VM guest OS (Linux/Unix)": "VMLINUX",
+    "PostgreSQL VM guest OS": "VMPOSTGRES",
     "MS SQL VM guest OS": "VMSQLSERVER",
-    "Universal CDP Source": "UNIVERSALDCPSRC",
-    "ESXi universal CDP (target)": "VMWAREESXICDPDST",
+    "Microsoft SQL VM guest OS": "VMSQLSERVER",
+    "Oracle VM guest OS (Linux)": "VMORACLELINUX",
+    "Oracle VM guest OS (Microsoft Windows)": "VMORACLEWINDOWS",
+    "Microsoft Active Directory VM guest OS": "VMADDS",
+    "VM guest OS (VM with MS SQL/Oracle or PostgreSQL)": "VMLOGSHIPPING",
+    "Helper appliance": "VEEAMHELPERAPPLIANCE",
+    "Helper host": "VEEAMHELPERHOST",
+    "Veeam ONE%": "VBRVEEAMONE",
+    "Any backup infrastructure component": "ANY",
     "Active Directory Domain Controllers": "MSADDC",
-    "NFS share": "NFSSHARE",
-    "SMB (CIFS) backup repository (Microsoft Windows)": "SMBSHARE",
-    "Veeam Data Cloud Vault (AWS Edition)%": "VEEAMDATACLOUDVAULTAWS",
-    "Veeam Data Cloud Vault%azure%": "VEEAMDATACLOUDVAULTAZURE",
-    "Dell Data Domain": "DELLDATADOMAIN",
-    "HPE StoreOnce": "HPESTOREONCE",
-    "Veeam ai assistant%": "VEEAMAI",
-    "Veeam update notification server%": "VEEAMUPDATE",
-    "Veeam Update Repository%": "VEEAMUPDATE",
-    "%vbr.butler.veeam.com%": "VEEAMUPDATE",
-    "Veeam signature update server%": "VEEAMUPDATESIGNATURE",
+    "Microsoft Exchange 2003/2007 CAS Server": "MSEXCHANGELEGACY",
+    "Microsoft Exchange 2010/2013/2016/2019 CAS Server": "MSEXCHANGE",
+    "DNS server": "DNSSERVER",
+    "NTP server": "TIMESERVER",
+    "NTS server": "TIMESERVER",
     "Smtp server": "SMTPSERVER",
     "Syslog server": "SYSLOG",
+    "Internet-facing proxy server": "VIRTUALLABINFRASTRUCTURE",
+    "VMs in the virtual lab": "VIRTUALLABVM",
+    "Applications on VMs in the virtual lab": "VIRTUALLABVM",
+    "Key Management System (KMIP) server": "KMS",
     "Amazon EC2 helper appliance": "AWS",
-    "Amazon S3 object storage%": "S3STORAGE",
-    "S3 compatible object storage": "S3STORAGE",
-    "Smart Object Storage API (SOSAPI) compatible S3 object storage": "S3STORAGE",
-    "Instant Recovery to Azure helper appliance": "AZURE",
     "Instant Recovery for Azure helper appliance": "AZURE",
-    "Microsoft Azure object storage%": "AZURE",
+    "Instant Recovery to Azure helper appliance": "AZURE",
     "Microsoft Azure proxy appliance": "AZURE",
     "Temporary Azure VMs used to create templates of Instant Recovery to Azure helper appliances": "AZURE",
-    "Microsoft Azure storage account%": "AZURE",
-    "Amazon S3 CRL distribution points%": "CRL",
-    "Google Cloud CRL distribution points%": "CRL",
-    "Microsoft Azure CRL distribution points": "CRL",
-    "Veeam Update Server CRL distribution points%": "CRL",
-    "Veeam Data Cloud Vault CRL distribution points": "CRL",
-
-    # --- added: unambiguous gaps found in VBR13.csv ---
-    "Hyper-V server": "HYPERV",
-    "Cache repository (Linux)": "VBRCACHEREPOSITORY",
-    "Amazon CRL distribution points%": "CRL",
+    "Azure Instance Metadata Service endpoint%": "AZURE",
+    "Azure Windows VM Agent Distribution location": "AZURE",
+    "Microsoft Azure Resource Manager service %": "AZURE",
+    "Azure restore proxy appliance": "AZURE",
+    "Azure Windows VM Agent Distribution location%": "AZURE",
+    "Restored VM": "AZURE",
+    "Ubuntu Azure repository%": "AZUREUBUNTUMIRROR",
+    "Microsoft Entra ID%": "ENTRAID",
     "Certificate Revocation Lists": "CRL",
-    "Microsoft SQL VM guest OS": "VMSQLSERVER",
-    "VM guest OS (Windows)": "VMGUESTOSWINDOWS",
-    "Backup server (primary or standby)": "VBRBACKUPSERVER",
-
-    # --- TO DECIDE: still unmapped in VBR13.csv (uses = occurrences). Pick a role id and uncomment ---
-    # "Alletra 6000/Nimble storage system": "",   # 2x
-    # "Alletra 9000": "",   # 4x
-    # "Any backup infrastructure component": "",   # 1x
-    # "Application Backup Repository": "",   # 1x
-    # "Applications on VMs in the virtual lab": "",   # 2x
-    # "Archive repository": "",   # 1x
-    # "Azure Instance Metadata Service endpoint ( http://169.254.169.254 )": "",   # 1x
-    # "Azure restore proxy appliance": "",   # 1x
-    # "Azure Windows VM Agent Distribution location ( go.microsoft.com / aka.ms / github.com / objects.githubusercontent.com )": "",   # 1x
-    # "Azure Windows VM agent distribution location ( go.microsoft.com / aka.ms / github.com / objects.githubusercontent.com )": "",   # 1x
-    # "Backup Server Cluster member": "",   # 2x
-    # "Deduplicating appliance": "",   # 2x
-    # "Dell PowerMax storage system": "",   # 2x
-    # "Dell PowerScale storage system": "",   # 3x
-    # "Dell SC Series storage system": "",   # 2x
-    # "Dell Unity XT": "",   # 3x
-    # "DNS server": "",   # 1x
-    # "File server (Windows or Linux)": "",   # 14x
-    # "Gmail REST API ( gmail.googleapis.com / accounts.google.com / gstatic.com )": "",   # 1x
-    # "Helper appliance": "",   # 10x
-    # "Helper host": "",   # 5x
-    # "HPE 3PAR StoreServ storage system": "",   # 4x
-    # "HPE Alletra 5000": "",   # 2x
-    # "HPE Alletra Storage MP B10000": "",   # 4x
-    # "IBM Cloud object storage": "",   # 1x
-    # "Internet-facing proxy server": "",   # 2x
-    # "Key Management System (KMIP) server": "",   # 1x
-    # "Microsoft Active Directory VM guest OS": "",   # 3x
-    # "Microsoft Azure Resource Manager service ( https://management.azure.com )": "",   # 2x
-    # "Microsoft Entra ID ( https://login.microsoftonline.com )": "",   # 2x
-    # "Microsoft Entra ID ( login.microsoftonline.com / login.windows.net )": "",   # 1x
-    # "Microsoft Exchange 2003/2007 CAS Server": "",   # 1x
-    # "Microsoft Exchange 2010/2013/2016/2019 CAS Server": "",   # 1x
-    # "Microsoft Graph REST API ( graph.microsoft.com / login.microsoftonline.com )": "",   # 1x
-    # "Microsoft SMB3 server (Hyper-V storage)": "",   # 3x
-    # "Microsoft SQL Server hosting the Veeam Backup & Replication configuration database": "",   # 1x
-    # "NAS filer (Dell PowerScale (formerly Isilon) or Nutanix Files storage system)": "",   # 3x
-    # "NAS filer (NetApp Data ONTAP or Lenovo ThinkSystem DM/DG Series storage system)": "",   # 4x
-    # "NAS filer (NetApp Data ONTAP)": "",   # 1x
-    # "NDMP server": "",   # 1x
-    # "NTP server": "",   # 1x
-    # "NTS server": "",   # 2x
-    # "Nutanix Files storage system": "",   # 3x
-    # "Off-host backup proxy": "",   # 1x
-    # "Oracle VM guest OS (Linux)": "",   # 3x
-    # "Oracle VM guest OS (Microsoft Windows)": "",   # 4x
-    # "PostgreSQL configuration database": "",   # 2x
-    # "PostgreSQL VM guest OS": "",   # 3x
-    # "Primary backup repository": "",   # 1x
-    # "Primary or secondary backup repository": "",   # 1x
-    # "Primera storage system": "",   # 3x
-    # "Proxy appliance": "",   # 2x
-    # "Restored VM": "",   # 2x
-    # "SMB share": "",   # 3x
-    # "Source extent": "",   # 2x
-    # "Storage system": "",   # 12x
-    # "Target extent": "",   # 2x
-    # "Ubuntu Azure repository ( http://azure.archive.ubuntu.com/ubuntu/ )": "",   # 1x
-    # "Unity storage system": "",   # 3x
-    # "VM guest OS (VM with MS SQL/Oracle or PostgreSQL)": "",   # 2x
-    # "VMs in the virtual lab": "",   # 2x
-    # "VMware Cloud Director": "",   # 1x
+    "Amazon CRL distribution points%": "AMAZONCRL",
+    "Amazon S3 CRL distribution points%": "AMAZONCRL",
+    "Google Cloud CRL distribution points%": "GOOGLECRL",
+    "Microsoft Azure CRL distribution points": "AZURECRL",
+    "Veeam Update Notification Server%": "VEEAMUPDATE",
+    "Veeam Update Server%": "VEEAMUPDATE",
+    "Veeam Update Repository%": "VEEAMUPDATEAPPLIANCES",
+    "Veeam signature update server%": "VEEAMUPDATESIGNATURE",
+    "Veeam AI Assistant%": "VEEAMAI",
+    "Veeam Data Cloud Vault CRL distribution points": "CRL",
+    "Veeam Update Server CRL distribution points%": "CRL",
+    "Veeam backup & replication console": "VBRCONSOLE",
+    "Web UI": "VBRWEBUI",
+    "Web UI PC": "VBRWEBUI",
+    "Host Management console PC": "HOSTMANAGEMENTCONSOLE",
+    "Remote access PC": "REMOTEACCESSPC",
+    "REST client": "RESTCLIENT",
+    "Microsoft Graph REST API%": "AZUREGRAPH",
+    "Gmail REST API%": "GMAILRESTAPI",
 }

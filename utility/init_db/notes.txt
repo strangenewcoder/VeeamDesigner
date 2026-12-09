@@ -1,0 +1,39 @@
+WEBUI,HOSTMANAGEMENTCONSOLE and REMOTEACCESSPC definitions aren't ok so i fixed in init_db.py code
+
+Backup server
+Veeam Update Server (vbr.butler.veeam.com)
+TCP 443
+Required for license updates. Starting from version 13.1, also required by Windows-based backup server, Veeam Software Appliance and Veeam Infrastructure Appliance for update rollout.
+
+Backup server cluster propagate as backup server
+
+NTP vs NTS
+
+Hyper-V server vs host
+
+Infra appliances
+    repo
+    proxy
+
+    propagate as repo/proxy
+
+Tape server vs repo
+
+backup proxy direct to nfs repo?
+
+backup proxy direct to smb repo?
+
+ADDS propagate ad NTP/DNS
+
+WAN ACCELERATOR SRC,DST???
+
+backup proxy vs backup proxy direct
+
+cache propagation?
+
+
+Remoteaccesspc
+    22  linux???
+    3389    windows
+    10443 linux???
+    443 linux???

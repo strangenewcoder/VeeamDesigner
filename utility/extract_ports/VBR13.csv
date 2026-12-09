@@ -1,6 +1,6 @@
 product;sourceService;targetService;protocol;port;description
-VBR;Web UI and Host Management console PC, Veeam Backup & Replication console, Mount server, Veeam Infrastructure Appliance;Backup server;TCP;443;-
-VBR;Web UI and Host Management console PC;Backup server;TCP;10443;Required by Veeam Software Appliances only.
+VBR;Web UI, Host Management console PC, Veeam Backup & Replication console, Mount server, Veeam Infrastructure Appliance;Backup server;TCP;443;-
+VBR;Web UI, Host Management console PC;Backup server;TCP;10443;Required by Veeam Software Appliances only.
 VBR;Web UI PC;Backup server;TCP;80;Optional. Redirects HTTP requests to HTTPS so the web UI can be opened without typing the https:// scheme explicitly. You can disable redirecting and free this port for another software as described in this Veeam KB article.
 VBR;Remote access PC;Backup server;TCP;22;Optional. Required only for troubleshooting Veeam Software Appliances.
 VBR;Remote access PC;Backup server;TCP, UDP;3389;Optional. Required only for troubleshooting Windows-based backup server.
@@ -13,7 +13,7 @@ VBR;Backup server (Veeam Software Appliance), Veeam Infrastructure Appliance;Vee
 VBR;Backup server;Veeam Update Server (vbr.butler.veeam.com / autolk.veeam.com);TCP;443;Required for license updates. Starting from version 13.1, also required by Windows-based backup server, Veeam Software Appliance and Veeam Infrastructure Appliance for update rollout.
 VBR;Backup server;Veeam Update Server CRL distribution points ( *.ss2.us / *.amazontrust.com );TCP;80;Certificate verification endpoints (CRL URLs and OCSP servers) are subject to change. You can find the actual list of addresses in the certificate details in the following fields: CRL Distribution Points Authority Information Access Make sure that the backup server can reach these verification endpoints.
 VBR;Backup server;Veeam Update Notification Server ( dev.veeam.com / vbrad.butler.veeam.com / vbrce.butler.veeam.com );TCP;443;-
-VBR;Veeam Backup & Replication console, Web UI and Host Management console PC;Veeam AI Assistant ( rest-ai.veeam.com );TCP;443;-
+VBR;Veeam Backup & Replication console, Web UI, Host Management console PC;Veeam AI Assistant ( rest-ai.veeam.com );TCP;443;-
 VBR;Backup server;Veeam ONE Server;TCP;2741, 2805;Required for Veeam ONE only.
 VBR;Backup server;Veeam ONE Web Services Server;TCP;1239;Required for Veeam ONE only.
 VBR;Backup server;PostgreSQL configuration database;TCP;5432;Required for Microsoft Windows-based backup servers with an external configuration database.
@@ -157,14 +157,14 @@ VBR;Backup server;SCVMM;TCP;8732;-
 VBR;Backup server;SCVMM;TCP;445, 137, 139;These ports are not required if the Veeam Deployment Kit is installed on the backup infrastructure component. Note: 137 and 139 are legacy ports. If your backup infrastructure components do not use SMB 1.0, they are not required.
 VBR;Backup server;SCVMM;TCP;6160;-
 VBR;Backup server;SCVMM;TCP;6162, 2500 to 3300;The port range 2500-3300 is used for failover if port 6162 is unavailable.
-VBR;Backup server;Hyper-V server;TCP;445, 135, 137, 139;These ports are not required if the Veeam Deployment Kit is installed on the backup infrastructure component. Note: 137 and 139 are legacy ports. If your backup infrastructure components do not use SMB 1.0, they are not required.
-VBR;Backup server;Hyper-V server;TCP;6160;-
-VBR;Backup server;Hyper-V server;TCP;6162, 2500 to 3300;The port range 2500-3300 is used for failover if port 6162 is unavailable.
-VBR;Backup server;Hyper-V server;TCP;6163;-
-VBR;Backup server;Hyper-V server;TCP;2179;Required for Instant Recovery to Microsoft Hyper-V and Recovery Verification for Microsoft Hyper-V.
-VBR;Backup server;Hyper-V server;TCP;49152 to 65535;If you use default Microsoft Windows firewall settings, you do not need to configure these dynamic RPC ports. During setup, Veeam Backup & Replication automatically creates a firewall rule for the runtime process. If you use firewall settings other than default ones or application-aware processing fails with the "RPC function call failed" error, you need to configure dynamic RPC ports. For more information on RPC dynamic port allocation, see this Microsoft KB article and this Microsoft KB article.
-VBR;Microsoft Windows/Linux-based backup repository;Hyper-V server;TCP;6162, 2500 to 3300;The port range 2500-3300 is used for failover if port 6162 is unavailable.
-VBR;Hyper-V host, Hyper-V Off-host backup proxy;Hyper-V server;TCP;6162, 2500 to 3300;The port range 2500-3300 is used for failover if port 6162 is unavailable.
+VBR;Backup server;Hyper-V host;TCP;445, 135, 137, 139;These ports are not required if the Veeam Deployment Kit is installed on the backup infrastructure component. Note: 137 and 139 are legacy ports. If your backup infrastructure components do not use SMB 1.0, they are not required.
+VBR;Backup server;Hyper-V host;TCP;6160;-
+VBR;Backup server;Hyper-V host;TCP;6162, 2500 to 3300;The port range 2500-3300 is used for failover if port 6162 is unavailable.
+VBR;Backup server;Hyper-V host;TCP;6163;-
+VBR;Backup server;Hyper-V host;TCP;2179;Required for Instant Recovery to Microsoft Hyper-V and Recovery Verification for Microsoft Hyper-V.
+VBR;Backup server;Hyper-V host;TCP;49152 to 65535;If you use default Microsoft Windows firewall settings, you do not need to configure these dynamic RPC ports. During setup, Veeam Backup & Replication automatically creates a firewall rule for the runtime process. If you use firewall settings other than default ones or application-aware processing fails with the "RPC function call failed" error, you need to configure dynamic RPC ports. For more information on RPC dynamic port allocation, see this Microsoft KB article and this Microsoft KB article.
+VBR;Microsoft Windows/Linux-based backup repository;Hyper-V host;TCP;6162, 2500 to 3300;The port range 2500-3300 is used for failover if port 6162 is unavailable.
+VBR;Hyper-V host, Hyper-V Off-host backup proxy;Hyper-V host;TCP;6162, 2500 to 3300;The port range 2500-3300 is used for failover if port 6162 is unavailable.
 VBR;Backup server;Microsoft SMB3 server (Hyper-V storage);TCP;6160;-
 VBR;Backup server;Microsoft SMB3 server (Hyper-V storage);TCP;6162, 2500-3300;The port range 2500-3300 is used for failover if port 6162 is unavailable.
 VBR;Backup server;Microsoft SMB3 server (Hyper-V storage);TCP;6163;-
@@ -305,7 +305,7 @@ VBR;Backup server;Proxy appliance;TCP;443;-
 VBR;Backup server;Applications on VMs in the virtual lab;-;-;Application-specific ports to perform port probing test. For example, to verify a DC, Veeam Backup & Replication probes port 389 for a response.
 VBR;Internet-facing proxy server;VMs in the virtual lab;TCP;8080;Required to allow VMs in a virtual lab access the Internet.
 VBR;Mount server running vPower NFS Service;ESXi server;TCP;443;-
-VBR;Backup repository, Gateway server working with backup repository;Hyper-V server;TCP;6162, 2500 to 3300;The port range 2500-3300 is used for failover if port 6162 is unavailable.
+VBR;Backup repository, Gateway server working with backup repository;Hyper-V host;TCP;6162, 2500 to 3300;The port range 2500-3300 is used for failover if port 6162 is unavailable.
 VBR;Backup server;Proxy appliance;TCP;443;-
 VBR;Backup server;Applications on VMs in the virtual lab;-;-;Application-specific ports to perform port probing test. For example, to verify a DC, Veeam Backup & Replication probes port 389 for a response.
 VBR;Internet-facing proxy server;VMs in the virtual lab;TCP;8080;Required to allow VMs in a virtual lab access the Internet.
