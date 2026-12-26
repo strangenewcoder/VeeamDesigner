@@ -88,3 +88,13 @@ Hyper-V server/Off-host backup proxy
 Hyper-V host, Hyper-V Off-host backup proxy
 Web UI and Host Management console PC
 Web UI, Host Management console PC
+container 1
+Exagrid
+container 2
+Exagrid
+container 3
+Exagrid
+container 4
+Exagrid
+container 5
+Exagrid

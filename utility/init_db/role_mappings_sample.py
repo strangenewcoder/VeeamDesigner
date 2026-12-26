@@ -7,6 +7,7 @@ All patterns are evaluated in order — last match wins.
 ROLE_MAPPINGS = {
     "Backup server": "VBRBACKUPSERVER",
     "Backup server (Veeam Software Appliance)": "VEEAMSOFTWAREAPPLIANCE",
+    "Backup server (Microsoft Windows)": "VBRBACKUPSERVERWINDOWS",
     "Veeam Infrastructure Appliance": "VEEAMINFRASTRUCTUREAPPLIANCE",
     "Backup server (primary or standby)": "VBRPORTGRESDB",
     "Backup Server Cluster member": "VBRPORTGRESDB",
@@ -151,7 +152,8 @@ ROLE_MAPPINGS = {
     "Microsoft Azure CRL distribution points": "AZURECRL",
     "Veeam Update Notification Server%": "VEEAMUPDATE",
     "Veeam Update Server%": "VEEAMUPDATE",
-    "Veeam Update Repository%": "VEEAMUPDATEAPPLIANCES",
+    "Veeam Update Repository ( repository%": "VEEAMUPDATEAPPLIANCES",
+    "Veeam Update Repository (local%": "VEEAMUPDATEAPPLIANCESMIRROR",
     "Veeam signature update server%": "VEEAMUPDATESIGNATURE",
     "Veeam AI Assistant%": "VEEAMAI",
     "Veeam Data Cloud Vault CRL distribution points": "CRL",

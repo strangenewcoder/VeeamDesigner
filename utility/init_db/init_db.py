@@ -475,8 +475,8 @@ def main():
     args = get_cli_arguments()
 
     db_file = args.dbfilename
-    role_propagations_file = str(Path(db_file).with_suffix(".props"))
-    custom_ports_definitions_file = str(Path(db_file).with_suffix(".ports"))
+    role_propagations_file = str(Path(db_file).with_suffix(".propagations"))
+    custom_ports_definitions_file = str(Path(db_file).with_suffix(".customports"))
 
     try:
         db_conn = opendb(db_file)
@@ -484,7 +484,7 @@ def main():
         populate_role_propagations(db_conn, role_propagations_file)
         populate_ports_definitions(db_conn)
         populate_custom_ports_definitions(db_conn, custom_ports_definitions_file)
-        fix_host_management_roles(db_conn)
+        # fix_host_management_roles(db_conn)
         db_conn.close()
 
         eprint.eprint("[OK] Database initialized successfully.")
