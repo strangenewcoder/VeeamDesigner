@@ -465,6 +465,12 @@ NB: The `veeamdesigner.db` was provided copying the file from `extract_ports` di
 
 This will recreate the tables needed in `veeamdesigner.db` and populate `ports_definitions` from `all_ports`.
 
+
+### Editing the db
+
+Now i've done quite a bit of manual editing for the db, because the content of the page contain many exceptions that i was unable to normalize by code.
+
+
 ### Ports Explorer
 
 To explore the ports definitions, you can query the database, but i created PortsExplorer, a Flask/HTMX project.
