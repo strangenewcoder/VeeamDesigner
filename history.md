@@ -1,5 +1,9 @@
 # History
 
+## Version 0.5.5 
+
+Check ports definition and mappings, and role propagations
+
 ## Version 0.5.4 
 
 Check ports definition and mappings, and role propagations
